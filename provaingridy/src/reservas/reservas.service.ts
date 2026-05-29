@@ -14,9 +14,10 @@ type Reserva = {
 @Injectable()
 export class ReservasService {
   private reservas: Reserva[] = [
-    { id: 1, responsavel: 'Ana', sala: 'azul', turno: 'manha', integrantes: 3, status: 'ativa' },
-    { id: 2, responsavel: 'Bruno', sala: 'verde', turno: 'tarde', integrantes: 5, status: 'confirmada' },
-    { id: 3, responsavel: 'Carla', sala: 'vermelha', turno: 'noite', integrantes: 2, status: 'cancelada' },
+    { id: 1, responsavel: 'Jose', sala: 'azul', turno: 'manha', integrantes: 3, status: 'ativa' },
+    { id: 2, responsavel: 'Ellen', sala: 'verde', turno: 'tarde', integrantes: 5, status: 'cancelada' },
+    { id: 3, responsavel: 'Paulo', sala: 'vermelha', turno: 'noite', integrantes: 2, status: 'confirmada' },
+    { id: 4, responsavel: 'Ingridy', sala: 'azul', turno: 'manha', integrantes: 4, status: 'encerrada' },
   ];
 
     listar() {
@@ -52,15 +53,23 @@ export class ReservasService {
   atualizarParcial(id: number, dados: UpdateReservaDto) {
     const reservaAtual = this.buscarPorId(id);
 
-    if (reservaAtual.status === 'cancelada' || reservaAtual.status === 'encerrada') {
+    if (
+      reservaAtual.status === 'cancelada' ||
+      reservaAtual.status === 'encerrada'
+    ) {
       throw new BadRequestException(
         'Reservas canceladas ou encerradas não podem ser alteradas',
       );
     }
 
+    // Remove campos undefined
+    const dadosFiltrados = Object.fromEntries(
+      Object.entries(dados).filter(([_, valor]) => valor !== undefined),
+    );
+
     const reservaAtualizada: Reserva = {
       ...reservaAtual,
-      ...dados,
+      ...dadosFiltrados,
     };
 
     this.reservas = this.reservas.map((r) =>

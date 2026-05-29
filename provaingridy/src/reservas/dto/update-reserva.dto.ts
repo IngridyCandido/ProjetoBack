@@ -1,7 +1,8 @@
-import {IsIn, IsInt, IsOptional, Max, Min} from 'class-validator';
+import {IsIn, IsInt, IsOptional, Max, Min, IsNotEmpty} from 'class-validator';
 
 export class UpdateReservaDto {
   @IsOptional()
+  @IsNotEmpty()
   @IsIn(['ativa', 'confirmada', 'cancelada', 'encerrada'], {
     message:
       'Status inválido. Use: ativa, confirmada, cancelada ou encerrada',
@@ -9,6 +10,7 @@ export class UpdateReservaDto {
   status?: 'ativa' | 'confirmada' | 'cancelada' | 'encerrada';
 
   @IsOptional()
+  @IsNotEmpty()
   @IsInt({
     message: 'Integrantes deve ser um número inteiro',
   })

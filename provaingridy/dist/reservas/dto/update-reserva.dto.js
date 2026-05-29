@@ -18,6 +18,7 @@ class UpdateReservaDto {
 exports.UpdateReservaDto = UpdateReservaDto;
 __decorate([
     (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsNotEmpty)(),
     (0, class_validator_1.IsIn)(['ativa', 'confirmada', 'cancelada', 'encerrada'], {
         message: 'Status inválido. Use: ativa, confirmada, cancelada ou encerrada',
     }),
@@ -25,6 +26,7 @@ __decorate([
 ], UpdateReservaDto.prototype, "status", void 0);
 __decorate([
     (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsNotEmpty)(),
     (0, class_validator_1.IsInt)({
         message: 'Integrantes deve ser um número inteiro',
     }),
