@@ -30,10 +30,7 @@ let ReservasService = class ReservasService {
             : 1;
         const novaReserva = {
             id: novoId,
-            responsavel: dados.responsavel,
-            sala: dados.sala,
-            turno: dados.turno,
-            integrantes: dados.integrantes,
+            ...dados,
             status: 'ativa',
         };
         this.reservas.push(novaReserva);

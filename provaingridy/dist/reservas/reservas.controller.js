@@ -15,6 +15,8 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.ReservasController = void 0;
 const common_1 = require("@nestjs/common");
 const reservas_service_1 = require("./reservas.service");
+const create_reserva_dto_1 = require("./dto/create-reserva.dto");
+const update_reserva_dto_1 = require("./dto/update-reserva.dto");
 let ReservasController = class ReservasController {
     reservasService;
     constructor(reservasService) {
@@ -24,61 +26,13 @@ let ReservasController = class ReservasController {
         return this.reservasService.listar();
     }
     criar(body) {
-        if (!body.responsavel || !body.sala || !body.turno || body.integrantes === undefined) {
-            throw new common_1.BadRequestException('Campos obrigatórios: responsavel, sala, turno e integrantes');
-        }
-        if (typeof body.integrantes !== 'number' || !Number.isInteger(body.integrantes)) {
-            throw new common_1.BadRequestException('Integrantes deve ser um número inteiro');
-        }
-        const salasPermitidas = ['azul', 'verde', 'vermelha'];
-        if (!salasPermitidas.includes(body.sala)) {
-            throw new common_1.BadRequestException('Sala inválida. Use: azul, verde ou vermelha');
-        }
-        const turnosPermitidos = ['manha', 'tarde', 'noite'];
-        if (!turnosPermitidos.includes(body.turno)) {
-            throw new common_1.BadRequestException('Turno inválido. Use: manha, tarde ou noite');
-        }
-        if (body.integrantes < 1 || body.integrantes > 6) {
-            throw new common_1.BadRequestException('Integrantes deve ser um número inteiro entre 1 e 6');
-        }
-        return this.reservasService.criar({
-            responsavel: body.responsavel,
-            sala: body.sala,
-            turno: body.turno,
-            integrantes: body.integrantes,
-        });
+        return this.reservasService.criar(body);
     }
     atualizarParcial(id, body) {
-        const idNumero = Number(id);
-        if (Number.isNaN(idNumero)) {
-            throw new common_1.BadRequestException('Parâmetro "id" deve ser numérico');
-        }
         if (Object.keys(body).length === 0) {
             throw new common_1.BadRequestException('Corpo da requisição não pode ser vazio');
         }
-        const camposPermitidos = ['status', 'integrantes'];
-        const campoNaoPermitido = Object.keys(body).find((campo) => !camposPermitidos.includes(campo));
-        if (campoNaoPermitido) {
-            throw new common_1.BadRequestException(`Campo "${campoNaoPermitido}" não pode ser atualizado nesta rota`);
-        }
-        if (body.status !== undefined) {
-            const statusPermitidos = ['ativa', 'confirmada', 'cancelada', 'encerrada'];
-            if (!statusPermitidos.includes(body.status)) {
-                throw new common_1.BadRequestException('Status inválido. Use: ativa, confirmada, cancelada ou encerrada');
-            }
-        }
-        if (body.integrantes !== undefined) {
-            if (typeof body.integrantes !== 'number' ||
-                !Number.isInteger(body.integrantes) ||
-                body.integrantes < 1 ||
-                body.integrantes > 6) {
-                throw new common_1.BadRequestException('Integrantes deve ser um número inteiro entre 1 e 6');
-            }
-        }
-        return this.reservasService.atualizarParcial(idNumero, {
-            status: body.status,
-            integrantes: body.integrantes,
-        });
+        return this.reservasService.atualizarParcial(id, body);
     }
 };
 exports.ReservasController = ReservasController;
@@ -92,15 +46,15 @@ __decorate([
     (0, common_1.Post)(),
     __param(0, (0, common_1.Body)()),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [Object]),
+    __metadata("design:paramtypes", [create_reserva_dto_1.CreateReservaDto]),
     __metadata("design:returntype", void 0)
 ], ReservasController.prototype, "criar", null);
 __decorate([
     (0, common_1.Patch)(':id'),
-    __param(0, (0, common_1.Param)('id')),
+    __param(0, (0, common_1.Param)('id', common_1.ParseIntPipe)),
     __param(1, (0, common_1.Body)()),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [String, Object]),
+    __metadata("design:paramtypes", [Number, update_reserva_dto_1.UpdateReservaDto]),
     __metadata("design:returntype", void 0)
 ], ReservasController.prototype, "atualizarParcial", null);
 exports.ReservasController = ReservasController = __decorate([

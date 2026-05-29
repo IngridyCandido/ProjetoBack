@@ -1,4 +1,6 @@
 import { ReservasService } from './reservas.service';
+import { CreateReservaDto } from './dto/create-reserva.dto';
+import { UpdateReservaDto } from './dto/update-reserva.dto';
 export declare class ReservasController {
     private readonly reservasService;
     constructor(reservasService: ReservasService);
@@ -10,12 +12,7 @@ export declare class ReservasController {
         integrantes: number;
         status: "ativa" | "confirmada" | "cancelada" | "encerrada";
     }[];
-    criar(body: {
-        responsavel?: string;
-        sala?: string;
-        turno?: string;
-        integrantes?: number;
-    }): {
+    criar(body: CreateReservaDto): {
         id: number;
         responsavel: string;
         sala: "azul" | "verde" | "vermelha";
@@ -23,13 +20,7 @@ export declare class ReservasController {
         integrantes: number;
         status: "ativa" | "confirmada" | "cancelada" | "encerrada";
     };
-    atualizarParcial(id: string, body: {
-        status?: string;
-        integrantes?: number;
-        responsavel?: string;
-        sala?: string;
-        turno?: string;
-    }): {
+    atualizarParcial(id: number, body: UpdateReservaDto): {
         id: number;
         responsavel: string;
         sala: "azul" | "verde" | "vermelha";

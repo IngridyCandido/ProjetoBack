@@ -1,4 +1,6 @@
 import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
+import { CreateReservaDto } from './dto/create-reserva.dto';
+import { UpdateReservaDto } from './dto/update-reserva.dto';
 
 type Reserva = {
   id: number;
@@ -31,12 +33,7 @@ export class ReservasService {
     return reserva;
   }
 
-  criar(dados: {
-    responsavel: string;
-    sala: 'azul' | 'verde' | 'vermelha';
-    turno: 'manha' | 'tarde' | 'noite';
-    integrantes: number;
-  }) {
+  criar(dados: CreateReservaDto) {
     const novoId =
       this.reservas.length > 0
         ? Math.max(...this.reservas.map((r) => r.id)) + 1
@@ -44,10 +41,7 @@ export class ReservasService {
 
     const novaReserva: Reserva = {
       id: novoId,
-      responsavel: dados.responsavel,
-      sala: dados.sala,
-      turno: dados.turno,
-      integrantes: dados.integrantes,
+      ...dados,
       status: 'ativa',
     };
 
@@ -55,13 +49,7 @@ export class ReservasService {
     return novaReserva;
   }
 
-  atualizarParcial(
-    id: number,
-    dados: {
-      status?: 'ativa' | 'confirmada' | 'cancelada' | 'encerrada';
-      integrantes?: number;
-    },
-  ) {
+  atualizarParcial(id: number, dados: UpdateReservaDto) {
     const reservaAtual = this.buscarPorId(id);
 
     if (reservaAtual.status === 'cancelada' || reservaAtual.status === 'encerrada') {
